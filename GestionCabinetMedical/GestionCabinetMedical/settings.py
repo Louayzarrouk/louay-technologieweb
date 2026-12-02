@@ -20,7 +20,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+<<<<<<< HEAD
 SECRET_KEY = 'django-insecure-gmlpqcf@d))g01q%aiqetllr38x0!86lxn7ghp@gvsrb)uhnw6'
+=======
+SECRET_KEY = 'django-insecure-&my6=i$xi@vtn73rsijccp%om_phwbb&5xq9e9a*7e94u^l0&0'
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -37,8 +41,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+<<<<<<< HEAD
     'AccountApp',
     'AppointmentApp',
+=======
+    'AccountApp',  # Notre application : User, Doctor, Patient, Specialty
+    'AppointmentApp',  # Notre application : Appointment
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
 ]
 
 MIDDLEWARE = [
@@ -77,7 +86,11 @@ WSGI_APPLICATION = 'GestionCabinetMedical.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
+<<<<<<< HEAD
         'NAME': BASE_DIR / 'cabinet_medical.sqlite3',
+=======
+        'NAME': BASE_DIR / '3A.sqlite3',  # Nom de la base = nom de votre classe (à adapter)
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
     }
 }
 
@@ -104,9 +117,15 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
+<<<<<<< HEAD
 LANGUAGE_CODE = 'fr'
 
 TIME_ZONE = 'Africa/Tunis'
+=======
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'UTC'
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
 
 USE_I18N = True
 
@@ -123,9 +142,18 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+<<<<<<< HEAD
 # Modèle utilisateur personnalisé : à déclarer AVANT la première migration
 AUTH_USER_MODEL = 'AccountApp.User'
 
 # Fichiers uploadés (ordonnances PDF)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+=======
+# Modèle utilisateur personnalisé (à déclarer AVANT la première migration)
+AUTH_USER_MODEL = 'AccountApp.User'  # Django utilise notre User au lieu de auth.User
+
+# Fichiers uploadés (ordonnances PDF)
+MEDIA_URL = 'media/'  # Préfixe d'URL des fichiers uploadés (ex : /media/prescriptions/x.pdf)
+MEDIA_ROOT = BASE_DIR / 'media'  # Dossier physique où sont stockés les fichiers uploadés
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e

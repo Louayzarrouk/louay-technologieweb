@@ -1,4 +1,5 @@
 from django.contrib import admin
+<<<<<<< HEAD
 from django.contrib.auth.admin import UserAdmin
 
 from AppointmentApp.admin import AppointmentInline
@@ -12,6 +13,9 @@ class CustomUserAdmin(UserAdmin):
     add_fieldsets = UserAdmin.add_fieldsets + (
         ('Informations personnelles', {'fields': ('first_name', 'last_name', 'email')}),
     )
+=======
+from .models import User, Doctor, Patient,Specialty
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
 
 
 @admin.register(Specialty)
@@ -20,6 +24,7 @@ class SpecialtyAdmin(admin.ModelAdmin):
     search_fields = ('name',)
     ordering = ('name',)
 
+<<<<<<< HEAD
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
@@ -43,3 +48,20 @@ class PatientAdmin(admin.ModelAdmin):
         ('Patient', {'fields': ('national_id', 'phone', 'birth_date')}),
     )
     inlines = [AppointmentInline]
+=======
+@admin.register(Doctor)
+class DoctorAdmin(admin.ModelAdmin):
+    list_display = ('last_name','first_name','license_number','phone')
+    search_fields = ('specialties',)
+    ordering = ('last_name',)
+
+@admin.register(Patient)
+class PatientAdmin(admin.ModelAdmin):
+    list_display = ('last_name','first_name','phone')
+    search_fields = ('last_name','first_name','national_id')
+    ordering = ('last_name',)
+
+
+
+# Register your models here.
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e

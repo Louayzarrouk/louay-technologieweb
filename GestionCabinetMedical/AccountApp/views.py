@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from .models import Doctor
@@ -28,3 +29,8 @@ def DetailMedecin(request, medecin_id):
         'rdvs': rdvs
     }
     return render(request, 'AccountApp/detail_medecin.html', context)
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> 76a36bcc72134bb2687e39001e69ed8465d6c87e
