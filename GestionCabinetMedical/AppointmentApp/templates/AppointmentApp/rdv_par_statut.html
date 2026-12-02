@@ -1,0 +1,11 @@
+<h1>Liste des rendez-vous</h1>
+<ul>
+{% for rdv in rdvs %}
+    <li>
+        {{ rdv.appointment_date }} - {{ rdv.patient.username }} avec Dr. {{ rdv.doctor.username }}
+        (<a href="{% url 'detail_rdv' rdv.patient.id rdv.id %}">Détails</a>)
+    </li>
+{% empty %}
+    <li>Aucun rendez-vous</li>
+{% endfor %}
+</ul>
